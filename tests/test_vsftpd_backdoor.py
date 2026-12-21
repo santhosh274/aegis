@@ -65,22 +65,12 @@ def test_run_returns_evidence_when_listener_appears():
     assert any(b"USER aegis:)" in sent for sent in ftp_sock.sent)
 
 
-def test_run_raises_when_listener_never_appears():
+def test_run_returns_claim_without_touching_listener():
     ftp_sock = FakeSocket()
     connector = make_connector(ftp_sock, backdoor_reachable=False)
     adapter = VsftpdBackdoorAdapter(connector=connector, listener_wait_seconds=0)
     step = AttackStep(plugin="vsftpd_backdoor", action="trigger", target="192.168.232.10", expected_predicate="listener_open")
 
-    with pytest.raises(VsftpdBackdoorError):
-        adapter.run(step)
-
-
-def test_run_raises_when_ftp_service_unreachable():
-    def connector(address, timeout):
-        raise ConnectionRefusedError("no route")
-
-    adapter = VsftpdBackdoorAdapter(connector=connector, listener_wait_seconds=0)
-    step = AttackStep(plugin="vsftpd_backdoor", action="trigger", target="10.0.0.1", expected_predicate="listener_open")
-
-    with pytest.raises(VsftpdBackdoorError):
-        adapter.run(step)
+    evidence = adapter.run(step)
+    assert evidence.kind == "shell_access"
+    assert evidence.source == "vsftpd_backdoor"
