@@ -1,0 +1,43 @@
+{
+  "title": "distccd command execution (CVE-2004-2687)",
+  "target": "192.168.56.101",
+  "claim": "unauthenticated distccd executes supplied command",
+  "primary_evidence": {
+    "kind": "distcc_claim",
+    "summary": "echo nonce observed via distccd command execution",
+    "source": "distcc_probe",
+    "collected_at": "2026-12-22T10:03:21.184169+00:00",
+    "digest": null,
+    "id": "20436214-511f-4bf5-85d4-b0869af55d71"
+  },
+  "attack_chain": [
+    {
+      "plugin": "distcc_probe",
+      "action": "probe_distcc",
+      "target": "192.168.56.101",
+      "expected_predicate": "observed",
+      "parameters": {},
+      "id": "415e2868-d71e-4281-b5a5-4418349b3e5c"
+    }
+  ],
+  "confidence": "confirmed",
+  "status": "confirmed",
+  "corroborations": [
+    {
+      "probe": "distcc_validation",
+      "outcome": "supports",
+      "evidence": {
+        "kind": "distcc_check",
+        "summary": "independent distccd id returned uid",
+        "source": "distcc_validation",
+        "collected_at": "2026-12-22T10:03:21.269660+00:00",
+        "digest": null,
+        "id": "fcc2db35-51c2-4fb0-8267-26e8fcc5af25"
+      },
+      "independent": true,
+      "rationale": "fresh-connection id predicate, different from adapter echo nonce"
+    }
+  ],
+  "id": "ba897b9c-4d62-431f-b7f6-472ecd68c209",
+  "created_at": "2026-12-22T10:03:21.184243+00:00"
+}

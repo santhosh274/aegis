@@ -1,0 +1,43 @@
+{
+  "title": "FTP anonymous access",
+  "target": "192.168.56.101",
+  "claim": "anonymous FTP login accepted",
+  "primary_evidence": {
+    "kind": "ftp_claim",
+    "summary": "anonymous FTP login accepted; working directory /",
+    "source": "ftp_probe",
+    "collected_at": "2026-12-22T10:03:21.482989+00:00",
+    "digest": null,
+    "id": "1c668a01-969f-4d87-9dde-236a4a857768"
+  },
+  "attack_chain": [
+    {
+      "plugin": "ftp_probe",
+      "action": "probe_ftp",
+      "target": "192.168.56.101",
+      "expected_predicate": "observed",
+      "parameters": {},
+      "id": "490f0baf-1736-4325-a276-b4df66250ae6"
+    }
+  ],
+  "confidence": "confirmed",
+  "status": "confirmed",
+  "corroborations": [
+    {
+      "probe": "ftp_validation",
+      "outcome": "supports",
+      "evidence": {
+        "kind": "ftp_check",
+        "summary": "independent anonymous session reached /; SYST replied; listing entries=0",
+        "source": "ftp_validation",
+        "collected_at": "2026-12-22T10:03:21.690705+00:00",
+        "digest": null,
+        "id": "3b689216-ad57-4a2a-91e8-186bad82cc15"
+      },
+      "independent": true,
+      "rationale": "fresh-session SYST/PWD predicate; empty listing alone is not a contradiction"
+    }
+  ],
+  "id": "34fbdbe2-09e1-4209-aabd-973fc6e93fb8",
+  "created_at": "2026-12-22T10:03:21.483051+00:00"
+}

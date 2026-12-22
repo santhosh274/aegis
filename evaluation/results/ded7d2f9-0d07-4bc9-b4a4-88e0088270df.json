@@ -1,0 +1,43 @@
+{
+  "title": "Weak Telnet credential",
+  "target": "192.168.56.101",
+  "claim": "bounded candidate credential accepted over Telnet",
+  "primary_evidence": {
+    "kind": "telnet_claim",
+    "summary": "weak telnet credential accepted for 'msfadmin'; echo nonce observed",
+    "source": "telnet_probe",
+    "collected_at": "2026-12-22T10:03:20.791065+00:00",
+    "digest": null,
+    "id": "e3ac9fd8-ad26-4e0a-87e0-39bdc3c99c1c"
+  },
+  "attack_chain": [
+    {
+      "plugin": "telnet_probe",
+      "action": "probe_telnet",
+      "target": "192.168.56.101",
+      "expected_predicate": "observed",
+      "parameters": {},
+      "id": "16556d40-e0de-4cf1-8903-558687771362"
+    }
+  ],
+  "confidence": "confirmed",
+  "status": "confirmed",
+  "corroborations": [
+    {
+      "probe": "telnet_validation",
+      "outcome": "supports",
+      "evidence": {
+        "kind": "telnet_check",
+        "summary": "independent telnet session as 'msfadmin' returned uid",
+        "source": "telnet_validation",
+        "collected_at": "2026-12-22T10:03:21.119876+00:00",
+        "digest": null,
+        "id": "865fbd34-4289-46a0-b16c-4ed0ac4fa5c1"
+      },
+      "independent": true,
+      "rationale": "fresh-session id predicate, different from adapter echo nonce"
+    }
+  ],
+  "id": "ded7d2f9-0d07-4bc9-b4a4-88e0088270df",
+  "created_at": "2026-12-22T10:03:20.791152+00:00"
+}
