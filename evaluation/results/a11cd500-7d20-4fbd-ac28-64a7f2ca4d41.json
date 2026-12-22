@@ -1,0 +1,43 @@
+{
+  "title": "Command injection in DVWA ip parameter",
+  "target": "192.168.56.101",
+  "claim": "ip parameter allows shell command injection",
+  "primary_evidence": {
+    "kind": "cmdi_probe",
+    "summary": "echo nonce observed via semicolon separator",
+    "source": "cmdi_probe",
+    "collected_at": "2026-12-22T09:52:34.191690+00:00",
+    "digest": null,
+    "id": "048ef38b-e823-4ebb-8c0c-2d94fe6b514d"
+  },
+  "attack_chain": [
+    {
+      "plugin": "cmdi_probe",
+      "action": "probe_cmdi",
+      "target": "192.168.56.101",
+      "expected_predicate": "nonce_observed",
+      "parameters": {},
+      "id": "922bac5b-5d0d-4888-843d-f4840cfe847e"
+    }
+  ],
+  "confidence": "confirmed",
+  "status": "confirmed",
+  "corroborations": [
+    {
+      "probe": "cmdi_validation",
+      "outcome": "supports",
+      "evidence": {
+        "kind": "cmdi_check",
+        "summary": "echo nonce observed via && separator in independent session",
+        "source": "cmdi_validation",
+        "collected_at": "2026-12-22T09:52:36.934092+00:00",
+        "digest": null,
+        "id": "a4b51eda-6005-44ae-a773-ff67aebd1c86"
+      },
+      "independent": true,
+      "rationale": "fresh nonce via && separator in fresh session"
+    }
+  ],
+  "id": "a11cd500-7d20-4fbd-ac28-64a7f2ca4d41",
+  "created_at": "2026-12-22T09:52:34.191744+00:00"
+}

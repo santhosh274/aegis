@@ -1,0 +1,43 @@
+{
+  "title": "Weak/default credential in DVWA",
+  "target": "192.168.56.101",
+  "claim": "bounded candidate credential accepted",
+  "primary_evidence": {
+    "kind": "auth_probe",
+    "summary": "weak credential accepted for user 'admin' after bounded candidate check",
+    "source": "auth_probe",
+    "collected_at": "2026-12-22T09:52:48.603826+00:00",
+    "digest": null,
+    "id": "741f4fa9-d947-4277-bf76-3c3f9b9cf0d7"
+  },
+  "attack_chain": [
+    {
+      "plugin": "auth_probe",
+      "action": "probe_auth",
+      "target": "192.168.56.101",
+      "expected_predicate": "credential_accepted",
+      "parameters": {},
+      "id": "678a1c23-be2c-4264-ba04-58469e03b579"
+    }
+  ],
+  "confidence": "confirmed",
+  "status": "confirmed",
+  "corroborations": [
+    {
+      "probe": "auth_validation",
+      "outcome": "supports",
+      "evidence": {
+        "kind": "auth_check",
+        "summary": "independent login as 'admin' reached authenticated page",
+        "source": "auth_validation",
+        "collected_at": "2026-12-22T09:52:49.110086+00:00",
+        "digest": null,
+        "id": "c35146e5-2a91-4d9b-aa5b-a6c027706657"
+      },
+      "independent": true,
+      "rationale": "fresh-session main login with captured credential"
+    }
+  ],
+  "id": "6378629d-a4f5-413d-a900-99a0bc1131e0",
+  "created_at": "2026-12-22T09:52:48.603880+00:00"
+}
