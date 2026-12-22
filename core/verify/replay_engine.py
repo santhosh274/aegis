@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Callable
 from core.knowledge_base.models import AttackStep, Evidence, Finding, FindingStatus, VerificationResult, VerificationVerdict
-from core.verify.regression_detector import Exposure, detect_regressions
+from core.verify.regression_detector import Exposure, detect_regressions, detect_stable_regressions
 
 
 class ReplayEngine:
@@ -15,12 +15,15 @@ class ReplayEngine:
         controls_ok: bool,
         before: set[Exposure] | None = None,
         after: set[Exposure] | None = None,
+        after_scans: list[set[Exposure]] | None = None,
     ) -> VerificationResult:
         if not controls_ok:
             return self._apply(finding, self._result(finding, VerificationVerdict.INCONCLUSIVE, "verification controls or prerequisites failed"))
         for step in finding.attack_chain:
             if not execute_step(step):
-                regressions = detect_regressions(before or set(), after or set())
+                regressions = (detect_stable_regressions(before or set(), after_scans)
+                               if after_scans is not None
+                               else detect_regressions(before or set(), after or set()))
                 if regressions:
                     summary = ", ".join(f"{item.service}/{item.port}" for item in regressions)
                     return self._apply(finding, self._result(finding, VerificationVerdict.REGRESSION_DETECTED, "original chain blocked but new exposure observed", step.id, summary))
