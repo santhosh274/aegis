@@ -1,0 +1,43 @@
+{
+  "title": "SQL injection in DVWA id parameter",
+  "target": "192.168.56.101",
+  "claim": "id parameter allows SQL injection exposing extra user rows",
+  "primary_evidence": {
+    "kind": "sqli_probe",
+    "summary": "baseline id=1 rows=1; injection probe rows=5; extra_rows=4",
+    "source": "sqli_probe",
+    "collected_at": "2026-12-22T09:47:13.298574+00:00",
+    "digest": null,
+    "id": "473d65c8-d6de-498d-aed2-e12c549f23c0"
+  },
+  "attack_chain": [
+    {
+      "plugin": "sqli_probe",
+      "action": "probe_sqli",
+      "target": "192.168.56.101",
+      "expected_predicate": "extra_rows>0",
+      "parameters": {},
+      "id": "1941e872-56d0-4141-a3f9-742cfddf911c"
+    }
+  ],
+  "confidence": "confirmed",
+  "status": "confirmed",
+  "corroborations": [
+    {
+      "probe": "sqli_validation",
+      "outcome": "supports",
+      "evidence": {
+        "kind": "sqli_check",
+        "summary": "boolean pair differential observed: true_rows=1 false_rows=0",
+        "source": "sqli_validation",
+        "collected_at": "2026-12-22T09:47:14.227163+00:00",
+        "digest": null,
+        "id": "ae502f08-4aa8-41ec-94b1-6aa57c9391b6"
+      },
+      "independent": true,
+      "rationale": "boolean-pair differential in fresh session"
+    }
+  ],
+  "id": "35aca092-9e2f-4eb5-b804-ef66c69b6bbb",
+  "created_at": "2026-12-22T09:47:13.298630+00:00"
+}
