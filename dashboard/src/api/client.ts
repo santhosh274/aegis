@@ -167,6 +167,16 @@ export const api = {
       "/snapshot/capture",
       { method: "POST", body: JSON.stringify({ target, label }) }
     ),
+  runWebProbe: (target: string, probe: string) =>
+    request<{ finding: Finding; saved_to: string }>("/web/run", {
+      method: "POST",
+      body: JSON.stringify({ target, probe }),
+    }),
+  runNetworkProbe: (target: string, probe: string) =>
+    request<{ finding: Finding; saved_to: string }>("/network/run", {
+      method: "POST",
+      body: JSON.stringify({ target, probe }),
+    }),
   getVerificationHistory: () => request<VerificationHistoryRow[]>("/verify/history"),
   getEvaluationReport: () => request<EvaluationReport>("/evaluation/report"),
   evaluationSave: (findingPath: string, scenario: string) =>
