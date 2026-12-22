@@ -1,6 +1,29 @@
 {
-  "allowed_hosts": ["192.168.52.139"],
-  "allowed_plugins": ["nmap_scanner", "vsftpd_backdoor", "rce_validation"],
+  "allowed_hosts": [
+    "192.168.56.101",
+    "192.168.56.102",
+    "192.168.56.103"
+  ],
+  "allowed_plugins": [
+    "nmap_scanner",
+    "vsftpd_backdoor",
+    "rce_validation",
+    "web_crawler",
+    "sqli_probe",
+    "sqli_validation",
+    "cmdi_probe",
+    "cmdi_validation",
+    "auth_probe",
+    "auth_validation",
+    "telnet_probe",
+    "telnet_validation",
+    "distcc_probe",
+    "distcc_validation",
+    "nfs_probe",
+    "nfs_validation",
+    "ftp_probe",
+    "ftp_validation"
+  ],
   "lab_mode": true,
   "ports": "21-23,25,53,80,111,139,445,512-514,1099,1524,2049,3306,3632,5432,5900,6000,6667,8009,8180,8787",
   "listener_port": 6200,
