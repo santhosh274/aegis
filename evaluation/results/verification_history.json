@@ -1,0 +1,29 @@
+[
+  {
+    "finding_id": "49a3e5ed-e1db-4ebb-ac1d-2612f4df2e4a",
+    "finding_title": "vsftpd 2.3.4 backdoor (CVE-2011-2523)",
+    "target": "192.168.56.101",
+    "verdict": "reopened",
+    "timestamp": "2026-12-22T08:31:21.818063+00:00",
+    "target_state": "reopened",
+    "evidence": "recorded exploit chain reproduced"
+  },
+  {
+    "finding_id": "b800e2ed-14ec-4480-8dbc-8d25e1cad0ae",
+    "finding_title": "vsftpd 2.3.4 backdoor (CVE-2011-2523)",
+    "target": "192.168.56.101",
+    "verdict": "verified_closed",
+    "timestamp": "2026-12-21T19:30:09.039123+00:00",
+    "target_state": "verified_closed",
+    "evidence": "decisive replay step failed after controls passed"
+  },
+  {
+    "finding_id": "b800e2ed-14ec-4480-8dbc-8d25e1cad0ae",
+    "finding_title": "vsftpd 2.3.4 backdoor (CVE-2011-2523)",
+    "target": "192.168.56.101",
+    "verdict": "inconclusive",
+    "timestamp": "2026-12-21T19:13:56.221558+00:00",
+    "target_state": "confirmed",
+    "evidence": "verification controls or prerequisites failed"
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "title": "vsftpd 2.3.4 backdoor (CVE-2011-2523)",
+  "target": "192.168.56.101",
+  "claim": "Backdoored vsftpd spawns a root shell listener on port 6200 when triggered",
+  "primary_evidence": {
+    "kind": "shell_access",
+    "summary": "vsftpd 2.3.4 backdoor payload accepted by 192.168.56.101:21 \u2014 listener expected on port 6200",
+    "source": "vsftpd_backdoor",
+    "collected_at": "2026-12-22T08:26:16.012117+00:00",
+    "digest": null,
+    "id": "80b343a3-f710-46c0-9a2e-9b3f74ca8bed"
+  },
+  "attack_chain": [
+    {
+      "plugin": "vsftpd_backdoor",
+      "action": "trigger_backdoor",
+      "target": "192.168.56.101",
+      "expected_predicate": "listener_open_on_6200",
+      "parameters": {},
+      "id": "aa2de3ef-ca92-467d-8fcb-8d8a168f951d"
+    }
+  ],
+  "confidence": "confirmed",
+  "status": "reopened",
+  "corroborations": [
+    {
+      "probe": "rce_validation",
+      "outcome": "supports",
+      "evidence": {
+        "kind": "rce_check",
+        "summary": "benign nonce observed in independent shell session",
+        "source": "rce_validation",
+        "collected_at": "2026-12-22T08:26:26.048680+00:00",
+        "digest": null,
+        "id": "5f5753a1-2110-4bd3-84ae-51c7f68432b5"
+      },
+      "independent": true,
+      "rationale": "independent nonce predicate on shell listener"
+    }
+  ],
+  "id": "49a3e5ed-e1db-4ebb-ac1d-2612f4df2e4a",
+  "created_at": "2026-12-22T08:26:16.012186+00:00",
+  "verification_verdict": "reopened"
+}

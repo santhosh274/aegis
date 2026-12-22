@@ -13,3 +13,7 @@ build/
 coverage/
 htmlcov/
 .pytest_cache/
+
+# AEGIS runtime lab data
+before*.json
+finding.json
