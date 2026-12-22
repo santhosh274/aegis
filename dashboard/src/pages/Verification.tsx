@@ -88,6 +88,7 @@ export default function Verification() {
   const [selected, setSelected] = useState<Finding | null>(null);
   const [beforePath, setBeforePath] = useState("");
   const [beforeWarning, setBeforeWarning] = useState<string | null>(null);
+  const [snapshotDone, setSnapshotDone] = useState<string | null>(null);
   const [verification, setVerification] = useState<VerificationResult | null>(null);
 
   const { data: history = [] } = useQuery({
@@ -110,6 +111,7 @@ export default function Verification() {
     setSelected(f);
     setVerification(null);
     setBeforeWarning(null);
+    setSnapshotDone(null);
     try {
       const res = await api.snapshotBeforeExists(f.target);
       if (res.exists) {
@@ -228,6 +230,7 @@ export default function Verification() {
                           const res = await api.captureSnapshot(selected.target, "before");
                           setBeforePath(res.saved_to);
                           setBeforeWarning(null);
+                          setSnapshotDone(res.saved_to);
                         } catch (err) {
                           setBeforeWarning(
                             err instanceof Error ? err.message : "Snapshot failed."
@@ -237,6 +240,11 @@ export default function Verification() {
                     >
                       <Camera /> Capture Before Snapshot
                     </Button>
+                    {snapshotDone && (
+                      <p className="w-full text-xs text-success">
+                        Before snapshot captured ? {snapshotDone}
+                      </p>
+                    )}
                     <Button size="sm" onClick={runVerification} disabled={running || !beforePath}>
                       <Play /> Run Verification
                     </Button>

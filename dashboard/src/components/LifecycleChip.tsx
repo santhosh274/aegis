@@ -4,7 +4,7 @@ import type { FindingStatus } from "../api/client";
 
 const LABEL: Record<FindingStatus, string> = {
   open: "Opened",
-  confirmed: "Confirmed",
+  confirmed: "Awaiting Fix",
   remediated: "Remediated",
   verified_closed: "Verified Closed",
   reopened: "Reopened",
