@@ -56,6 +56,9 @@ class DvwaSession:
     def get(self, path: str) -> str:
         return self._request(path)
 
+    def post(self, path: str, data: dict) -> str:
+        return self._request(path, data)
+
 
 def parse_security_level(html: str) -> str | None:
     """Extract DVWA footer security level, tolerating inline HTML tags."""
