@@ -17,5 +17,6 @@ htmlcov/
 # AEGIS runtime lab data
 before*.json
 finding.json
+evaluation/results/*.json
 
 *.tsbuildinfo
