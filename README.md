@@ -50,6 +50,7 @@ Network module, all Confirmed live:
 - distccd RCE
 - NFS root export
 - FTP anonymous access
+- MySQL weak credential (root/empty accepted live, PING-corroborated)
 - Samba anonymous SMB session (added 28 Dec 2026; Java RMI was checked and
   is not present in this lab image, so no RMI adapter was faked)
 

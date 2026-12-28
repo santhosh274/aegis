@@ -10,6 +10,8 @@ from plugins.network.distcc_adapter import DistccAdapter
 from plugins.network.distcc_corroborator import DistccCorroborator
 from plugins.network.ftp_adapter import FtpAdapter
 from plugins.network.ftp_corroborator import FtpCorroborator
+from plugins.network.mysql_adapter import MysqlAdapter
+from plugins.network.mysql_corroborator import MysqlCorroborator
 from plugins.network.samba_adapter import SambaAdapter
 from plugins.network.samba_corroborator import SambaCorroborator
 from plugins.network.nfs_adapter import NfsAdapter
@@ -28,6 +30,8 @@ PROBES = {
             "anonymous FTP login accepted"),
     "samba": ("samba_probe", "Samba anonymous SMB session",
               "anonymous SMB session accepted (SMB1)"),
+    "mysql": ("mysql_probe", "MySQL weak credential",
+              "bounded weak MySQL credential accepted"),
 }
 
 
@@ -41,6 +45,7 @@ def run_network_probe(target: str, probe: str) -> Finding:
         "nfs": NfsAdapter,
         "ftp": FtpAdapter,
         "samba": SambaAdapter,
+        "mysql": MysqlAdapter,
     }
     adapter = adapters[probe]()
     step = AttackStep(plugin=plugin, action=f"probe_{probe}",
@@ -55,6 +60,7 @@ def run_network_probe(target: str, probe: str) -> Finding:
         "nfs": NfsCorroborator,
         "ftp": FtpCorroborator,
         "samba": SambaCorroborator,
+        "mysql": MysqlCorroborator,
     }
     DevilsAdvocate().validate(finding, [corroborators[probe]()])
     ConfidenceEngine().assess_finding(finding)

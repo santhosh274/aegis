@@ -24,7 +24,9 @@
     "ftp_probe",
     "ftp_validation",
     "samba_probe",
-    "samba_validation"
+    "samba_validation",
+    "mysql_probe",
+    "mysql_validation"
   ],
   "lab_mode": true,
   "ports": "21-23,25,53,80,111,139,445,512-514,1099,1524,2049,3306,3632,5432,5900,6000,6667,8009,8180,8787",

@@ -15,6 +15,7 @@ const NETWORK_PROBES = [
   { id: "nfs", label: "NFS" },
   { id: "ftp", label: "FTP Anonymous" },
   { id: "samba", label: "Samba Anonymous" },
+  { id: "mysql", label: "MySQL Weak Cred" },
 ];
 
 export function ProbePanel({ target, authorized }: { target: string; authorized: boolean }) {
