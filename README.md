@@ -50,6 +50,8 @@ Network module, all Confirmed live:
 - distccd RCE
 - NFS root export
 - FTP anonymous access
+- Samba anonymous SMB session (added 28 Dec 2026; Java RMI was checked and
+  is not present in this lab image, so no RMI adapter was faked)
 
 Platform: bounded same-origin web crawler (max 25 pages, GET-only),
 `POST /api/web/run` and `POST /api/network/run` endpoints persisting graded
@@ -113,7 +115,7 @@ pytest        # 60 tests passing at phase2-complete
 
 ## Roadmap
 
-- [ ] Java RMI and Samba adapters
+- [x] Samba adapter (Java RMI not present in lab image)
 - [ ] Partial-patch scenario evaluation
 - [ ] Real 3-4 host lab test
 - [ ] Richer reporting / evaluation harness

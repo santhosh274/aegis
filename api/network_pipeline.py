@@ -10,6 +10,8 @@ from plugins.network.distcc_adapter import DistccAdapter
 from plugins.network.distcc_corroborator import DistccCorroborator
 from plugins.network.ftp_adapter import FtpAdapter
 from plugins.network.ftp_corroborator import FtpCorroborator
+from plugins.network.samba_adapter import SambaAdapter
+from plugins.network.samba_corroborator import SambaCorroborator
 from plugins.network.nfs_adapter import NfsAdapter
 from plugins.network.nfs_corroborator import NfsCorroborator
 from plugins.network.telnet_adapter import TelnetAdapter
@@ -24,6 +26,8 @@ PROBES = {
             "NFS/MOUNT registered and export list readable"),
     "ftp": ("ftp_probe", "FTP anonymous access",
             "anonymous FTP login accepted"),
+    "samba": ("samba_probe", "Samba anonymous SMB session",
+              "anonymous SMB session accepted (SMB1)"),
 }
 
 
@@ -36,6 +40,7 @@ def run_network_probe(target: str, probe: str) -> Finding:
         "distcc": DistccAdapter,
         "nfs": NfsAdapter,
         "ftp": FtpAdapter,
+        "samba": SambaAdapter,
     }
     adapter = adapters[probe]()
     step = AttackStep(plugin=plugin, action=f"probe_{probe}",
@@ -49,6 +54,7 @@ def run_network_probe(target: str, probe: str) -> Finding:
         "distcc": DistccCorroborator,
         "nfs": NfsCorroborator,
         "ftp": FtpCorroborator,
+        "samba": SambaCorroborator,
     }
     DevilsAdvocate().validate(finding, [corroborators[probe]()])
     ConfidenceEngine().assess_finding(finding)

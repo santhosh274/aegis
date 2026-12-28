@@ -14,6 +14,7 @@ const NETWORK_PROBES = [
   { id: "distcc", label: "distccd" },
   { id: "nfs", label: "NFS" },
   { id: "ftp", label: "FTP Anonymous" },
+  { id: "samba", label: "Samba Anonymous" },
 ];
 
 export function ProbePanel({ target, authorized }: { target: string; authorized: boolean }) {
@@ -41,7 +42,7 @@ export function ProbePanel({ target, authorized }: { target: string; authorized:
     <Card>
       <CardHeader>
         <CardTitle className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-          Phase 2 probes · web + network
+          Phase 2 probes Â· web + network
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -49,7 +50,7 @@ export function ProbePanel({ target, authorized }: { target: string; authorized:
           {WEB_PROBES.map((p) => (
             <Button key={p.id} size="sm" variant="outline" disabled={disabled}
               onClick={() => run("web", p.id)}>
-              {running === p.id ? "Running…" : p.label}
+              {running === p.id ? "Runningâ€¦" : p.label}
             </Button>
           ))}
         </div>
@@ -57,7 +58,7 @@ export function ProbePanel({ target, authorized }: { target: string; authorized:
           {NETWORK_PROBES.map((p) => (
             <Button key={p.id} size="sm" variant="outline" disabled={disabled}
               onClick={() => run("network", p.id)}>
-              {running === p.id ? "Running…" : p.label}
+              {running === p.id ? "Runningâ€¦" : p.label}
             </Button>
           ))}
         </div>
