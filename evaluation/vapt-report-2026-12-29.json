@@ -1,6 +1,6 @@
 {
   "target": "192.168.56.101",
-  "date": "2026-12-29T18:16:09.270272",
+  "date": "2026-12-29T18:19:03.777316",
   "results": [
     {
       "probe": "sqli",
@@ -8,18 +8,17 @@
       "title": "SQL injection in DVWA id parameter",
       "claim": "id parameter allows SQL injection exposing extra user rows",
       "severity": "Critical",
-      "confidence": "needs_human_review",
-      "evidence": "baseline id=1 rows=1; injection probe rows=0; extra_rows=-1",
+      "confidence": "confirmed",
+      "evidence": "baseline id=1 rows=1; injection probe rows=5; extra_rows=4",
       "corroborations": [
         {
           "probe": "sqli_validation",
-          "outcome": "contradicts",
-          "evidence": "boolean pair differential absent: true_rows=0 false_rows=0"
+          "outcome": "supports",
+          "evidence": "boolean pair differential observed: true_rows=1 false_rows=0"
         }
       ],
       "remediation": "Use parameterized queries / prepared statements; least-privilege DB account.",
-      "error": "",
-      "verdict": "verified_closed"
+      "error": ""
     },
     {
       "probe": "cmdi",
@@ -27,18 +26,17 @@
       "title": "Command injection in DVWA ip parameter",
       "claim": "ip parameter allows shell command injection",
       "severity": "Critical",
-      "confidence": "needs_human_review",
-      "evidence": "echo nonce not observed via semicolon separator",
+      "confidence": "confirmed",
+      "evidence": "echo nonce observed via semicolon separator",
       "corroborations": [
         {
           "probe": "cmdi_validation",
-          "outcome": "contradicts",
-          "evidence": "echo nonce not observed via && separator in independent session"
+          "outcome": "supports",
+          "evidence": "echo nonce observed via && separator in independent session"
         }
       ],
       "remediation": "Never pass user input to a shell; allowlist-validate and use safe APIs.",
-      "error": "",
-      "verdict": "verified_closed"
+      "error": ""
     },
     {
       "probe": "auth",
@@ -56,8 +54,7 @@
         }
       ],
       "remediation": "Enforce strong unique passwords; lockout/rate-limit login; MFA where possible.",
-      "error": "",
-      "verdict": "reopened"
+      "error": ""
     },
     {
       "probe": "telnet",
@@ -75,8 +72,7 @@
         }
       ],
       "remediation": "Disable Telnet; use SSH with key authentication.",
-      "error": "",
-      "verdict": "reopened"
+      "error": ""
     },
     {
       "probe": "distcc",
@@ -94,8 +90,7 @@
         }
       ],
       "remediation": "Disable distccd or bind to trusted hosts only; patch CVE-2004-2687.",
-      "error": "",
-      "verdict": "reopened"
+      "error": ""
     },
     {
       "probe": "nfs",
@@ -113,8 +108,7 @@
         }
       ],
       "remediation": "Restrict NFS exports to specific hosts, read-only, root_squash; never export /.",
-      "error": "",
-      "verdict": "reopened"
+      "error": ""
     },
     {
       "probe": "ftp",
@@ -132,8 +126,7 @@
         }
       ],
       "remediation": "Disable anonymous FTP; use SFTP/FTPS with authenticated accounts.",
-      "error": "",
-      "verdict": "reopened"
+      "error": ""
     },
     {
       "probe": "samba",
@@ -151,8 +144,7 @@
         }
       ],
       "remediation": "Disable SMB1 and anonymous sessions; require authenticated SMB2/3.",
-      "error": "",
-      "verdict": "reopened"
+      "error": ""
     },
     {
       "probe": "mysql",
@@ -170,8 +162,7 @@
         }
       ],
       "remediation": "Set a strong root password, remove anonymous users, bind MySQL to localhost/trusted hosts.",
-      "error": "",
-      "verdict": "reopened"
+      "error": ""
     }
   ]
 }
