@@ -1,4 +1,4 @@
-from api.vapt_pipeline import SEVERITY, run_all
+from api.vapt_pipeline import SEVERITY, compare_results, run_all
 
 
 def test_severity_covers_all_probes():
@@ -9,7 +9,7 @@ def test_severity_covers_all_probes():
 def test_run_all_isolates_probe_failures(monkeypatch):
     import api.vapt_pipeline as vp
 
-    def boom(target, probe):
+    def boom(target, probe, level="low"):
         raise RuntimeError("lab down")
 
     monkeypatch.setattr(vp, "run_web_probe", boom)

@@ -141,6 +141,7 @@ export interface VaptResult {
   corroborations: Array<{ probe: string; outcome: string; evidence: string }>;
   remediation: string;
   error: string;
+  verdict?: string;
 }
 
 export interface VaptReport {
@@ -198,10 +199,10 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ target, probe }),
     }),
-  runVapt: (target: string) =>
+  runVapt: (target: string, verify = false) =>
     request<VaptReport>("/vapt/run", {
       method: "POST",
-      body: JSON.stringify({ target }),
+      body: JSON.stringify({ target, verify }),
     }),
   getVerificationHistory: () => request<VerificationHistoryRow[]>("/verify/history"),
   getEvaluationReport: () => request<EvaluationReport>("/evaluation/report"),

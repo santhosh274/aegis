@@ -35,14 +35,14 @@ def _fresh(target: str, level: str = "low") -> DvwaSession:
     return session
 
 
-def run_web_probe(target: str, probe: str) -> Finding:
+def run_web_probe(target: str, probe: str, level: str = "low") -> Finding:
     if probe not in PROBES:
         raise ValueError(f"unknown web probe: {probe}")
     plugin, title, claim, predicate = PROBES[probe]
     adapters = {
-        "sqli": lambda: SqliAdapter(_fresh(target)),
-        "cmdi": lambda: CmdiAdapter(_fresh(target)),
-        "auth": lambda: AuthAdapter(_fresh(target)),
+        "sqli": lambda: SqliAdapter(_fresh(target, level)),
+        "cmdi": lambda: CmdiAdapter(_fresh(target, level)),
+        "auth": lambda: AuthAdapter(_fresh(target, level)),
     }
     adapter = adapters[probe]()
     step = AttackStep(plugin=plugin, action=f"probe_{probe}",
@@ -52,8 +52,8 @@ def run_web_probe(target: str, probe: str) -> Finding:
     finding = Finding(title=title, target=target, claim=claim,
                       primary_evidence=evidence, attack_chain=[step])
     corroborators = {
-        "sqli": lambda: SqliCorroborator(lambda: _fresh(target)),
-        "cmdi": lambda: CmdiCorroborator(lambda: _fresh(target)),
+        "sqli": lambda: SqliCorroborator(lambda: _fresh(target, level)),
+        "cmdi": lambda: CmdiCorroborator(lambda: _fresh(target, level)),
         "auth": lambda: AuthCorroborator(
             lambda: DvwaSession(f"http://{target}/dvwa/"),
             getattr(adapter, "captured", None)),

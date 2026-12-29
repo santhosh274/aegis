@@ -23,9 +23,36 @@ SEVERITY = {
 }
 
 
-def run_all(target: str) -> list[dict]:
+def compare_results(previous: list[dict], current: list[dict]) -> list[dict]:
+    prev = {r["probe"]: r for r in previous}
+    for r in current:
+        p = prev.get(r["probe"])
+        if p is None:
+            r["verdict"] = "new"
+        elif r["confidence"] == "error":
+            r["verdict"] = "inconclusive"
+        elif p["confidence"] == "confirmed" and r["confidence"] == "confirmed":
+            r["verdict"] = "reopened"
+        elif p["confidence"] == "confirmed":
+            r["verdict"] = "verified_closed"
+        elif r["confidence"] == "confirmed":
+            r["verdict"] = "new"
+        else:
+            r["verdict"] = "still_closed"
+    return current
+
+
+def latest_report_results() -> list[dict]:
+    out_dir = Path(__file__).resolve().parent.parent / "evaluation"
+    files = sorted(out_dir.glob("vapt-report-*.json"))
+    if not files:
+        return []
+    return json.loads(files[-1].read_text(encoding="utf-8")).get("results", [])
+
+
+def run_all(target: str, web_level: str = "low") -> list[dict]:
     results = []
-    plan = ([("web", p, run_web_probe) for p in WEB_PROBES]
+    plan = ([("web", p, lambda t, pr: run_web_probe(t, pr, web_level)) for p in WEB_PROBES]
             + [("network", p, run_network_probe) for p in NETWORK_PROBES])
     for kind, probe, runner in plan:
         severity, remediation = SEVERITY.get(probe, ("Medium", "Review and remediate."))
@@ -64,7 +91,7 @@ def write_report(target: str, results: list[dict]) -> Path:
         "independent fresh-session corroboration, confidence grading",
         f"- **Result:** {len(confirmed)}/{len(results)} checks Confirmed", "",
         "## Summary", "",
-        "| # | Finding | Severity | Confidence |",
+        "| # | Finding | Severity | Confidence | Verdict |", 
         "| --- | --- | --- | --- |",
     ]
     for i, r in enumerate(results, 1):
@@ -74,7 +101,7 @@ def write_report(target: str, results: list[dict]) -> Path:
         lines += [f"### {i}. {r['title']}", "",
                   f"- **Severity:** {r['severity']}  ",
                   f"- **Confidence:** {r['confidence']}  ",
-                  f"- **Claim:** {r['claim']}"]
+                  f"- **Claim:** {r['claim']}", f"- **Verdict:** {r.get('verdict', '-')}  "]
         if r["error"]:
             lines.append(f"- **Error:** {r['error']}")
         else:

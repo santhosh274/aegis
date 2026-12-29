@@ -17,11 +17,11 @@ export default function Vapt() {
   const [report, setReport] = useState<VaptReport | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const run = async () => {
+  const run = async (verify = false) => {
     setRunning(true);
     setError(null);
     try {
-      setReport(await api.runVapt(target.trim()));
+      setReport(await api.runVapt(target.trim(), verify));
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -49,9 +49,9 @@ export default function Vapt() {
             I am authorized to test this lab target
           </label>
           <div>
-            <Button disabled={!authorized || !target.trim() || running} onClick={run}>
-              {running ? "Running VAPT assessment..." : "Run VAPT Assessment"}
-            </Button>
+            <Button disabled={!authorized || !target.trim() || running} onClick={() => run(false)}>
+              {running ? "Running..." : "Run VAPT Assessment"}
+            </Button> <Button variant="outline" disabled={!authorized || !target.trim() || running} onClick={() => run(true)}>Verify Fixes (DVWA High)</Button>
           </div>
           {error && <p className="text-xs text-destructive">{error}</p>}
           {report && (
@@ -68,7 +68,7 @@ export default function Vapt() {
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-medium">{r.title}</span>
               <span className={SEVERITY_CLASS[r.severity] ?? ""}>{r.severity}</span>
-              <span className="font-mono text-xs uppercase">{r.confidence}</span>
+              <span className="font-mono text-xs uppercase">{r.confidence}</span>{r.verdict && <span className="font-mono text-xs uppercase">{r.verdict}</span>}
             </div>
             {r.error ? <p className="text-destructive">{r.error}</p> : (
               <>
