@@ -1,0 +1,168 @@
+{
+  "target": "192.168.56.101",
+  "date": "2026-12-29T18:01:08.048895",
+  "results": [
+    {
+      "probe": "sqli",
+      "kind": "web",
+      "title": "SQL injection in DVWA id parameter",
+      "claim": "id parameter allows SQL injection exposing extra user rows",
+      "severity": "Critical",
+      "confidence": "confirmed",
+      "evidence": "baseline id=1 rows=1; injection probe rows=5; extra_rows=4",
+      "corroborations": [
+        {
+          "probe": "sqli_validation",
+          "outcome": "supports",
+          "evidence": "boolean pair differential observed: true_rows=1 false_rows=0"
+        }
+      ],
+      "remediation": "Use parameterized queries / prepared statements; least-privilege DB account.",
+      "error": ""
+    },
+    {
+      "probe": "cmdi",
+      "kind": "web",
+      "title": "Command injection in DVWA ip parameter",
+      "claim": "ip parameter allows shell command injection",
+      "severity": "Critical",
+      "confidence": "confirmed",
+      "evidence": "echo nonce observed via semicolon separator",
+      "corroborations": [
+        {
+          "probe": "cmdi_validation",
+          "outcome": "supports",
+          "evidence": "echo nonce observed via && separator in independent session"
+        }
+      ],
+      "remediation": "Never pass user input to a shell; allowlist-validate and use safe APIs.",
+      "error": ""
+    },
+    {
+      "probe": "auth",
+      "kind": "web",
+      "title": "Weak/default credential in DVWA",
+      "claim": "bounded candidate credential accepted",
+      "severity": "High",
+      "confidence": "confirmed",
+      "evidence": "weak credential accepted for user 'admin' after bounded candidate check",
+      "corroborations": [
+        {
+          "probe": "auth_validation",
+          "outcome": "supports",
+          "evidence": "independent login as 'admin' reached authenticated page"
+        }
+      ],
+      "remediation": "Enforce strong unique passwords; lockout/rate-limit login; MFA where possible.",
+      "error": ""
+    },
+    {
+      "probe": "telnet",
+      "kind": "network",
+      "title": "Weak Telnet credential",
+      "claim": "bounded candidate credential accepted over Telnet",
+      "severity": "High",
+      "confidence": "confirmed",
+      "evidence": "weak telnet credential accepted for 'msfadmin'; echo nonce observed",
+      "corroborations": [
+        {
+          "probe": "telnet_validation",
+          "outcome": "supports",
+          "evidence": "independent telnet session as 'msfadmin' returned uid"
+        }
+      ],
+      "remediation": "Disable Telnet; use SSH with key authentication.",
+      "error": ""
+    },
+    {
+      "probe": "distcc",
+      "kind": "network",
+      "title": "distccd command execution (CVE-2004-2687)",
+      "claim": "unauthenticated distccd executes supplied command",
+      "severity": "Critical",
+      "confidence": "confirmed",
+      "evidence": "echo nonce observed via distccd command execution",
+      "corroborations": [
+        {
+          "probe": "distcc_validation",
+          "outcome": "supports",
+          "evidence": "independent distccd id returned uid"
+        }
+      ],
+      "remediation": "Disable distccd or bind to trusted hosts only; patch CVE-2004-2687.",
+      "error": ""
+    },
+    {
+      "probe": "nfs",
+      "kind": "network",
+      "title": "NFS export exposure",
+      "claim": "NFS/MOUNT registered and export list readable",
+      "severity": "High",
+      "confidence": "confirmed",
+      "evidence": "NFS and MOUNT programs registered with rpcbind",
+      "corroborations": [
+        {
+          "probe": "nfs_validation",
+          "outcome": "supports",
+          "evidence": "MOUNT export list returned 1 export(s): /"
+        }
+      ],
+      "remediation": "Restrict NFS exports to specific hosts, read-only, root_squash; never export /.",
+      "error": ""
+    },
+    {
+      "probe": "ftp",
+      "kind": "network",
+      "title": "FTP anonymous access",
+      "claim": "anonymous FTP login accepted",
+      "severity": "Medium",
+      "confidence": "confirmed",
+      "evidence": "anonymous FTP login accepted; working directory /",
+      "corroborations": [
+        {
+          "probe": "ftp_validation",
+          "outcome": "supports",
+          "evidence": "independent anonymous session reached /; SYST replied; listing entries=0"
+        }
+      ],
+      "remediation": "Disable anonymous FTP; use SFTP/FTPS with authenticated accounts.",
+      "error": ""
+    },
+    {
+      "probe": "samba",
+      "kind": "network",
+      "title": "Samba anonymous SMB session",
+      "claim": "anonymous SMB session accepted (SMB1)",
+      "severity": "Medium",
+      "confidence": "confirmed",
+      "evidence": "anonymous SMB session accepted (dialect_index=0, uid=100)",
+      "corroborations": [
+        {
+          "probe": "samba_validation",
+          "outcome": "supports",
+          "evidence": "independent anonymous SMB session accepted (dialect_index=0, uid=100)"
+        }
+      ],
+      "remediation": "Disable SMB1 and anonymous sessions; require authenticated SMB2/3.",
+      "error": ""
+    },
+    {
+      "probe": "mysql",
+      "kind": "network",
+      "title": "MySQL weak credential",
+      "claim": "bounded weak MySQL credential accepted",
+      "severity": "Critical",
+      "confidence": "confirmed",
+      "evidence": "weak MySQL credential accepted: root with empty password (server 5.0.51a-3ubuntu5)",
+      "corroborations": [
+        {
+          "probe": "mysql_validation",
+          "outcome": "supports",
+          "evidence": "independent MySQL login as root (empty password) with PING ok (server 5.0.51a-3ubuntu5)"
+        }
+      ],
+      "remediation": "Set a strong root password, remove anonymous users, bind MySQL to localhost/trusted hosts.",
+      "error": ""
+    }
+  ]
+}
