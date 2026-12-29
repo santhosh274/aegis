@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { api, type VaptReport } from "../api/client";
@@ -16,6 +16,13 @@ export default function Vapt() {
   const [running, setRunning] = useState(false);
   const [report, setReport] = useState<VaptReport | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    if (!running) return;
+    setElapsed(0);
+    const id = setInterval(() => setElapsed((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
 
   const run = async (verify = false) => {
     setRunning(true);
@@ -50,10 +57,10 @@ export default function Vapt() {
           </label>
           <div>
             <Button disabled={!authorized || !target.trim() || running} onClick={() => run(false)}>
-              {running ? "Running..." : "Run VAPT Assessment"}
+              {running ? `Running... ${elapsed}s` : "Run VAPT Assessment"}
             </Button> <Button variant="outline" disabled={!authorized || !target.trim() || running} onClick={() => run(true)}>Verify Fixes (DVWA High)</Button>
           </div>
-          {error && <p className="text-xs text-destructive">{error}</p>}
+          {running && (<div className="flex flex-col gap-2"><div className="h-2 overflow-hidden rounded bg-muted"><div className="h-full w-1/3 animate-pulse rounded bg-primary" /></div><p className="text-sm text-muted-foreground">Running 9 checks against {target}... {elapsed}s elapsed. Web + network probes with corroboration usually take under a minute.</p></div>)}{error && <p className="text-xs text-destructive">{error}</p>}
           {report && (
             <p className="text-sm">
               Result: <strong>{report.confirmed}/{report.total} checks Confirmed</strong>
