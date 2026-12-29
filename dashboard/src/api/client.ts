@@ -130,6 +130,27 @@ export interface VerificationHistoryRow {
   evidence: string;
 }
 
+export interface VaptResult {
+  probe: string;
+  kind: string;
+  title: string;
+  claim: string;
+  severity: string;
+  confidence: string;
+  evidence: string;
+  corroborations: Array<{ probe: string; outcome: string; evidence: string }>;
+  remediation: string;
+  error: string;
+}
+
+export interface VaptReport {
+  target: string;
+  confirmed: number;
+  total: number;
+  results: VaptResult[];
+  report_path: string;
+}
+
 // ── Typed fetch helpers ────────────────────────────────────────────────
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -176,6 +197,11 @@ export const api = {
     request<{ finding: Finding; saved_to: string }>("/network/run", {
       method: "POST",
       body: JSON.stringify({ target, probe }),
+    }),
+  runVapt: (target: string) =>
+    request<VaptReport>("/vapt/run", {
+      method: "POST",
+      body: JSON.stringify({ target }),
     }),
   getVerificationHistory: () => request<VerificationHistoryRow[]>("/verify/history"),
   getEvaluationReport: () => request<EvaluationReport>("/evaluation/report"),

@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from api.routes import common, evaluation, exploit, scan, verify
+from api.routes import common, evaluation, exploit, scan, vapt, verify
 from api.scope_store import LabModeDenied, PluginDenied, TargetDenied
 
 app = FastAPI(title="AEGIS", version="0.1.0")
@@ -30,6 +30,7 @@ app.include_router(exploit.router, prefix="/api")
 app.include_router(verify.router, prefix="/api")
 app.include_router(evaluation.router, prefix="/api")
 app.include_router(common.router, prefix="/api")
+app.include_router(vapt.router, prefix="/api")
 
 # WebSocket lives at /ws/findings as specified (not under /api).
 app.add_api_websocket_route("/ws/findings", common.findings_ws)

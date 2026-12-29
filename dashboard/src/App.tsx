@@ -17,6 +17,7 @@ import Findings from "./pages/Findings";
 import Verification from "./pages/Verification";
 import Evaluation from "./pages/Evaluation";
 import Settings from "./pages/Settings";
+import Vapt from "./pages/Vapt";
 import { cn } from "./lib/utils";
 
 const queryClient = new QueryClient({
@@ -34,6 +35,7 @@ const NAV = [
   { to: "/findings", label: "Findings" },
   { to: "/verification", label: "Verification" },
   { to: "/evaluation", label: "Evaluation" },
+  { to: "/vapt", label: "VAPT" },
   { to: "/settings", label: "Settings" },
 ];
 
@@ -83,6 +85,7 @@ function Shell() {
           <Route path="/findings" element={<Findings />} />
           <Route path="/verification" element={<Verification />} />
           <Route path="/evaluation" element={<Evaluation />} />
+          <Route path="/vapt" element={<Vapt />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
