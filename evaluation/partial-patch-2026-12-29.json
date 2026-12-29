@@ -1,0 +1,70 @@
+{
+  "target": "192.168.56.101",
+  "patch": "DVWA security High only",
+  "accuracy": 1.0,
+  "rows": [
+    {
+      "probe": "sqli",
+      "expected": "verified_closed",
+      "actual": "verified_closed",
+      "confidence": "needs_human_review",
+      "correct": true
+    },
+    {
+      "probe": "cmdi",
+      "expected": "verified_closed",
+      "actual": "verified_closed",
+      "confidence": "needs_human_review",
+      "correct": true
+    },
+    {
+      "probe": "auth",
+      "expected": "reopened",
+      "actual": "reopened",
+      "confidence": "confirmed",
+      "correct": true
+    },
+    {
+      "probe": "telnet",
+      "expected": "reopened",
+      "actual": "reopened",
+      "confidence": "confirmed",
+      "correct": true
+    },
+    {
+      "probe": "distcc",
+      "expected": "reopened",
+      "actual": "reopened",
+      "confidence": "confirmed",
+      "correct": true
+    },
+    {
+      "probe": "nfs",
+      "expected": "reopened",
+      "actual": "reopened",
+      "confidence": "confirmed",
+      "correct": true
+    },
+    {
+      "probe": "ftp",
+      "expected": "reopened",
+      "actual": "reopened",
+      "confidence": "confirmed",
+      "correct": true
+    },
+    {
+      "probe": "samba",
+      "expected": "reopened",
+      "actual": "reopened",
+      "confidence": "confirmed",
+      "correct": true
+    },
+    {
+      "probe": "mysql",
+      "expected": "reopened",
+      "actual": "reopened",
+      "confidence": "confirmed",
+      "correct": true
+    }
+  ]
+}
