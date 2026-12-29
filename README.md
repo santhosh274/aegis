@@ -11,7 +11,8 @@ verdict whether the fix actually worked.
 > Status: ongoing research prototype, validated in an isolated lab
 > (Metasploitable2 + DVWA in VirtualBox, host-only networking).
 > Phase 1 live-proven and Phase 2 core complete as of 22 December 2026
-> (tags `phase1-live-proven`, `phase2-complete`, 60 tests passing).
+> (tags `phase1-live-proven`, `phase2-complete`). VAPT assessment +
+> verification added 29 December 2026; 67 tests passing.
 
 ## Why Verify?
 
@@ -59,6 +60,16 @@ Platform: bounded same-origin web crawler (max 25 pages, GET-only),
 findings, concurrent multi-host orchestrator with bounded workers and per-host
 failure isolation (unreachable hosts are never Confirmed).
 
+### VAPT assessment + verification (29 Dec 2026)
+One-click VAPT page in the dashboard (and `scripts/run_vapt.py`) runs all
+9 web + network checks, grades each Confirmed only with independent
+corroboration, and writes a severity/remediation report
+(`evaluation/vapt-report-YYYY-MM-DD.md`). Live result: 9/9 Confirmed
+(4 Critical, 3 High, 2 Medium). **Verify Fixes** re-runs against the
+patched state (DVWA High) and verdicts each finding verified_closed /
+reopened / inconclusive against the previous report; partial-patch
+evaluation scored verdict accuracy 9/9 = 100%.
+
 ## Safety / scope model
 
 AEGIS is lab-scoped by design and intentionally does not ship unrestricted
@@ -76,8 +87,9 @@ explicitly authorized to test, in an isolated lab network.
 - Validated against a single real lab host; multi-host tested with one real
   host plus unreachable hosts — a real 3-4 host lab test is pending.
 - Patch simulation is DVWA security-level / firewall based, not vendor patches.
-- Java RMI and Samba adapters are not yet implemented.
-- Partial-patch scenario evaluation is pending.
+- Java RMI is not present in the lab image, so no RMI adapter exists;
+  Samba anonymous SMB is implemented and Confirmed live.
+- VAPT covers the current 9-check probe set, not full manual VAPT.
 - Persistence is lightweight (JSON/files), not a production database.
 
 See `evaluation/phase2_summary.md` for the Phase 2 evaluation summary and
@@ -111,12 +123,13 @@ it never invokes Python scripts directly. Scope policy lives in
 ## Tests
 
 ```bash
-pytest        # 60 tests passing at phase2-complete
+pytest        # 67 tests passing (29 Dec 2026)
 ```
 
 ## Roadmap
 
 - [x] Samba adapter (Java RMI not present in lab image)
-- [ ] Partial-patch scenario evaluation
+- [x] Partial-patch scenario evaluation (verdict accuracy 9/9 = 100%, 29 Dec 2026)
+- [x] VAPT assessment + verification verdicts in dashboard/report (29 Dec 2026)
 - [ ] Real 3-4 host lab test
 - [ ] Richer reporting / evaluation harness
