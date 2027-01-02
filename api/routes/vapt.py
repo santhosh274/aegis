@@ -32,4 +32,5 @@ async def vapt_run(body: VaptBody):
     report = await asyncio.to_thread(write_report, target, results)
     confirmed = sum(1 for r in results if r["confidence"] == "confirmed")
     return {"target": target, "confirmed": confirmed, "total": len(results),
-            "verify": body.verify, "results": results, "report_path": str(report)}
+            "verify": body.verify, "results": results, "report_path": str(report),
+            "pdf_report_path": str(report.with_suffix(".pdf"))}

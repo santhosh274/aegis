@@ -121,4 +121,9 @@ def write_report(target: str, results: list[dict]) -> Path:
     (out_dir / f"vapt-report-{now:%Y-%m-%d}.json").write_text(
         json.dumps({"target": target, "date": now.isoformat(), "results": results}, indent=2),
         encoding="utf-8")
+    try:
+        from api.report_pdf import generate_pdf
+        generate_pdf(target, results, out_dir / f"vapt-report-{now:%Y-%m-%d}.pdf", when=now)
+    except Exception:
+        pass  # PDF is additive; Markdown + JSON remain the source of truth
     return md
